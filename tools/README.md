@@ -37,6 +37,10 @@ shot go to `docs/preview/showcase/`, the other screenshots to
 `~/Videos/hattorio-showcase/stills/`, and the clips to
 `~/Videos/hattorio-showcase/`.
 
+Each clip has its own camera move. Stage 1 pushes in on the first block.
+Stages 2 to 4 cross the base from left to right and close in a little.
+Stage 5 starts on its block and pulls out until the whole base shows.
+
 The script runs the Steam copy of Factorio with graphics, because a
 screenshot needs a renderer. The game gets its own config, mods and save
 folders in `~/.cache/hattorio/showcase/`, so your own game stays as it is. A
@@ -64,3 +68,20 @@ The key needs the *ModPortal: Edit Mods* permission.
 The script does not read the current gallery, because the public mod API
 caches its answer. In the first real upload on 2026-11-27, a stale empty
 list made the portal delete an image.
+
+## Trailer
+
+```bash
+python3 -m tools.trailer tools/trailer/hattorio.toml          # render
+python3 -m tools.trailer tools/trailer/hattorio.toml --print  # command only
+```
+
+`trailer.py` cuts a trailer from the showcase clips with `ffmpeg`. The edit
+list names the shots, the captions, the title card and the music. The
+header of `tools/trailer/hattorio.toml` lists its keys. The trailer is 1920
+by 1080 at 60 frames per second. The music fades in over 1 s and out over
+4 s, at -14 LUFS, the level that YouTube plays at. Without music the
+trailer is silent.
+
+The font is Titillium Web SemiBold, the font of the game's interface, under
+the SIL Open Font License. Put the TTF file at the path in `[video] font`.

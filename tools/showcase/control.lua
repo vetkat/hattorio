@@ -70,6 +70,7 @@ local function plan_planet(name)
   end, 60)
   for stage = 1, 5 do
     local before
+    local path
     add(function()
       before = b.placed
       local refused = b.refused
@@ -98,19 +99,15 @@ local function plan_planet(name)
       end
       -- The stage names its main block in b.focus. Without one, the shot
       -- shows the middle of the base.
-      shot(b.surface, b.focus or b:middle(), 1,
-        "showcase/shots/" .. name .. "-" .. stage .. ".png")
+      local focus = b.focus or b:middle()
+      shot(b.surface, focus, 1, "showcase/shots/" .. name .. "-" .. stage .. ".png")
       b.focus = nil
+      -- Camera.clip gives each stage its own move: see camera.lua.
+      path = Camera.clip(stage, b:bounds(), focus, CLIP_FRAMES)
     end, 1)
-    local path
-    add(function()
-      local box = b:bounds()
-      local y = (box.top + box.bottom) / 2
-      path = Camera.pan({ box.left, y }, { box.right, y }, CLIP_FRAMES)
-    end)
     for f = 1, CLIP_FRAMES do
       add(function()
-        shot(b.surface, path[f], 0.75,
+        shot(b.surface, { path[f][1], path[f][2] }, path[f][3],
           string.format("showcase/frames/%s-%d/%04d.jpg", name, stage, f),
           { 1920, 1080 }, 90)
       end, 1)

@@ -1,0 +1,166 @@
+# The edit list of the Hattorio trailer, for tools/trailer.py.
+#
+# The clips come from tools/showcase.sh: <planet>-<stage>.mp4, 10 s each, at
+# 1920 by 1080 and 60 frames per second. Times are in seconds.
+#
+# [[shot]]     clip, from, to: the part of the clip to use.
+#              into: how the shot starts. cut (default), dissolve, or dip
+#              (a dip to black).
+# [[caption]]  kind: story (a short line in the middle), label (a feature in
+#              the lower left, in capitals) or punch (big words, in capitals).
+#              at, to: the times in the trailer, not in the clip.
+# [title]      the title card at the end, on black.
+#
+# The trailer is about 90 s long. Beats: cold open 0-16, the idea 16-26,
+# features 26-49, every planet 49-64, the reveal 64-83, title 83-90.
+
+[video]
+clips = "~/Videos/hattorio-showcase"
+# Titillium Web SemiBold, the font of the game's own interface (SIL OFL).
+font = "~/.local/share/fonts/TitilliumWeb-SemiBold.ttf"
+# A track with a licence for YouTube. Leave it out for a silent cut.
+# music = "~/Music/trailer-track.flac"
+out = "~/Videos/hattorio-trailer.mp4"
+
+# Cold open: a small base, as in every game.
+[[shot]]
+clip = "nauvis-1.mp4"
+from = 0.5
+to = 9.5
+into = "dip"
+
+[[shot]]
+clip = "nauvis-2.mp4"
+from = 1.0
+to = 9.0
+into = "dissolve"
+
+[[caption]]
+kind = "story"
+text = "Every factory starts the same way."
+at = 2.0
+to = 6.5
+
+[[caption]]
+kind = "story"
+text = "The same block, stamped again and again."
+at = 9.5
+to = 14.5
+
+# The idea: the reveal of a whole base on the tiling.
+[[shot]]
+clip = "nauvis-5.mp4"
+from = 0.0
+to = 10.0
+into = "dip"
+
+[[caption]]
+kind = "story"
+text = "Now the ground is cut into hats."
+at = 18.0
+to = 22.5
+
+[[caption]]
+kind = "punch"
+text = "It never repeats."
+at = 23.0
+to = 25.5
+
+# Features, one each 4 to 6 s, cut on the beat.
+[[shot]]
+clip = "vulcanus-2.mp4"
+from = 2.0
+to = 8.0
+into = "dip"
+
+[[caption]]
+kind = "label"
+text = "Underground belts cross the bands"
+at = 26.5
+to = 30.5
+
+[[shot]]
+clip = "gleba-5.mp4"
+from = 3.0
+to = 9.0
+
+[[caption]]
+kind = "label"
+text = "Rails cross too"
+at = 32.5
+to = 36.5
+
+[[shot]]
+clip = "fulgora-2.mp4"
+from = 2.0
+to = 8.0
+
+[[caption]]
+kind = "label"
+text = "Bands run under the sea"
+at = 38.5
+to = 42.5
+
+[[shot]]
+clip = "aquilo-3.mp4"
+from = 2.0
+to = 8.0
+
+[[caption]]
+kind = "label"
+text = "Small blueprints still fit"
+at = 44.5
+to = 48.5
+
+# Every planet: short shots of the planet industry.
+[[shot]]
+clip = "vulcanus-4.mp4"
+from = 3.0
+to = 8.0
+into = "dissolve"
+
+[[shot]]
+clip = "fulgora-4.mp4"
+from = 3.0
+to = 8.0
+
+[[shot]]
+clip = "gleba-4.mp4"
+from = 3.0
+to = 8.0
+
+[[caption]]
+kind = "punch"
+text = "Every planet."
+at = 54.5
+to = 58.5
+
+# The reveal: the last stage pulls out to the whole base.
+[[shot]]
+clip = "fulgora-5.mp4"
+from = 0.0
+to = 10.0
+into = "dip"
+
+[[shot]]
+clip = "aquilo-5.mp4"
+from = 0.0
+to = 10.0
+into = "dissolve"
+
+[[caption]]
+kind = "story"
+text = "1,156 cells. 885 different shapes."
+at = 65.0
+to = 70.0
+
+[[caption]]
+kind = "story"
+text = "Your blueprint library will not save you."
+at = 75.0
+to = 80.5
+
+[title]
+name = "HATTORIO"
+line = "A mod for Factorio 2.1 and Space Age"
+length = 7.0

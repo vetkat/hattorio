@@ -1,5 +1,5 @@
 -- The pure logic of the showcase tool in tools/showcase/: placement, belt
--- routes under bands, and the camera path.
+-- routes under bands, and the camera moves.
 
 local Place = require("tools.showcase.place")
 local Camera = require("tools.showcase.camera")
@@ -177,11 +177,39 @@ describe("showcase routes after a turn", function()
 end)
 
 describe("showcase camera", function()
-  it("pans from start to end in the given number of frames", function()
-    local path = Camera.pan({ 0, 0 }, { 100, 50 }, 600)
-    assert.are.equal(600, #path)
-    assert.are.same({ 0, 0 }, path[1])
-    assert.are.same({ 100, 50 }, path[600])
-    assert.is_true(path[2][1] - path[1][1] < path[301][1] - path[300][1])
+  it("moves position and zoom together, with zoom on a ratio scale", function()
+    local path = Camera.move({ 0, 0, 0.25 }, { 100, 0, 1 }, 601)
+    assert.are.equal(601, #path)
+    assert.are.same({ 0, 0, 0.25 }, path[1])
+    assert.are.same({ 100, 0, 1 }, path[601])
+    -- Halfway in time is halfway in position, and the geometric mean of the
+    -- two zooms, so that the push-in looks even.
+    assert.are.near(50, path[301][1], 1e-9)
+    assert.are.near(0.5, path[301][3], 1e-9)
+  end)
+
+  it("fits a box into a 1920 by 1080 frame, within the zoom limits", function()
+    -- 1920 / 32 = 60 tiles wide at zoom 1. A box 120 tiles wide needs zoom 0.5,
+    -- and the margin takes 10% off that.
+    assert.are.near(0.45, Camera.fit({ left = 0, right = 120, top = 0, bottom = 10 }), 1e-9)
+    assert.are.equal(1, Camera.fit({ left = 0, right = 4, top = 0, bottom = 4 }))
+    assert.are.equal(0.3, Camera.fit({ left = 0, right = 2000, top = 0, bottom = 10 }))
+  end)
+
+  it("gives each stage its own move", function()
+    local box = { left = 0, right = 120, top = 0, bottom = 60 }
+    local focus = { 20, 30 }
+    -- Stage 1 pushes in on the first block.
+    local one = Camera.clip(1, box, focus, 600)
+    assert.are.same({ 60, 30, 0.5 }, one[1])
+    assert.are.same({ 20, 30, 0.9 }, one[600])
+    -- Stages 2 to 4 cross the base from left to right and close in a little.
+    local three = Camera.clip(3, box, focus, 600)
+    assert.are.same({ 0, 30, 0.7 }, three[1])
+    assert.are.same({ 120, 30, 0.8 }, three[600])
+    -- Stage 5 starts on the block and pulls out until the whole base shows.
+    local five = Camera.clip(5, box, focus, 600)
+    assert.are.same({ 20, 30, 1 }, five[1])
+    assert.are.same({ 60, 30, Camera.fit(box) }, five[600])
   end)
 end)
