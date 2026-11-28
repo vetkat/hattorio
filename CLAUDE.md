@@ -38,6 +38,15 @@ rules, the changelog and the release workflow.
 - Use bold only for a label at the start of a paragraph or a list item, and
   for a warning. Do not use bold for emphasis inside a sentence.
 
+## AI disclosure
+
+`mod-description-long.md` has a section "Use of generative AI". It must
+agree with how the author makes the mod. A PR that changes this, for example
+one that adds generated art, sound or text, updates the section too.
+`README.md` and the description of each showcase video give the same facts
+in short. Each statement says what a model made, what the author did, and
+the source and licence of each asset.
+
 ## Skills
 
 Use these skills on this repository:
