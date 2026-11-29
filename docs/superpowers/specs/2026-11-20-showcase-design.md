@@ -39,9 +39,9 @@ script builds the bases in the game, and the game renders the screenshots.
 - A balanced economy. The base must look busy in the shots. It does not
   need to run for hours.
 - A mega-base.
-- The finished video: narration, music, titles and the edit. The owner
-  makes it later from the clips, or edits the video by the author of
-  Multi-Team Support.
+- Narration. `tools/trailer.py` cuts the clips into a trailer with
+  captions, a title card and music from an edit list
+  (`tools/trailer/hattorio.toml`). The owner chooses the music.
 
 ## Anti-goals
 
@@ -155,9 +155,13 @@ adapts each layout to the cells, which is what the mod is about.
   each planet go into `docs/preview/showcase/`, 10 files of about 4 MB.
   The other 20 go to `~/Videos/hattorio-showcase/stills/` for the video
   (owner's choice).
-- **Video material.** After the screenshots of a stage, the camera pans
-  slowly across the base for about 10 seconds. The script takes a
-  screenshot each tick at 1920 by 1080, with no GUI.
+- **Video material.** After the screenshots of a stage, the camera moves
+  over the base for about 10 seconds. Each stage has its own move, in
+  `tools/showcase/camera.lua`. Stage 1 pushes in on the first block.
+  Stages 2 to 4 cross the base and close in a little. Stage 5 pulls out
+  from its block to the whole base.
+
+  The script takes a screenshot each tick at 1920 by 1080, with no GUI.
   `tools/showcase.sh` joins the frames with `ffmpeg` into a silent H.264
   clip at 60 frames per second, `<planet>-<stage>.mp4`, in
   `~/Videos/hattorio-showcase/`, outside the repository. That is 25 clips
