@@ -56,13 +56,18 @@ preview:
 	  $(LUA) tools/render_bands.lua $$s 2 320 docs/preview/bands-$$s-2.svg && \
 	  rsvg-convert -w 900 docs/preview/bands-$$s-2.svg -o docs/preview/bands-$$s-2.png; \
 	done
-	@# The mod portal wraps its text at about 540 px. The images in
-	@# mod-description-long.md are copies at that width, so they line up with
+	@# The README links these, one for each cell size. They have the default
+	@# band width of 3 and the colours of the default band and of Nauvis.
+	for s in 15 26 41 52; do \
+	  $(LUA) tools/render_bands.lua $$s 3 320 docs/preview/bands-$$s-3.svg \
+	    '#1e1330' '#6f7f54' && \
+	  rsvg-convert -w 900 docs/preview/bands-$$s-3.svg -o docs/preview/bands-$$s-3.png; \
+	done
+	@# The mod portal wraps its text at about 540 px. The tiling image in
+	@# mod-description-long.md is a copy at that width, so it lines up with
 	@# the text.
 	mkdir -p docs/preview/portal
-	for n in tiling bands-41-3; do \
-	  rsvg-convert -w 540 docs/preview/$$n.svg -o docs/preview/portal/$$n.png; \
-	done
+	rsvg-convert -w 540 docs/preview/tiling.svg -o docs/preview/portal/tiling.png
 
 lint:
 	luacheck $(LUA_FILES)
