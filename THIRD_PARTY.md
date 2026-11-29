@@ -26,3 +26,10 @@ Copyright (c) 2026 Dodaios. <https://github.com/Dodaios/ste80-humanizer>
 `tools/vendor/ste_check.py` is an unchanged copy of `scripts/ste_check.py` at
 commit `6a69c447a3eb24c7d403aea5fc04f965ad6dafcc`. The text check
 (`make text`) uses it. It does not ship in the Hattorio zip.
+
+## Wojak meme (source and licence unknown)
+
+`docs/preview/third-party/wojak-factory-bellcurve.jpg` is a copy of a meme
+from `joyreactor.com`, which put its watermark on the image. The author and
+the licence of the image are unknown. The mod description shows it. It does
+not ship in the Hattorio zip.

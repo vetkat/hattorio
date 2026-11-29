@@ -33,7 +33,7 @@ pipes go under it. You cannot build anything on a band.
 - **Each connection between cells is a puzzle.** Belts cross a band with an
   underground pair, and the cell edge is never parallel to an axis.
 
-![Cells rasterised onto Factorio's tile grid](docs/preview/bands-41-3.png)
+![Cells and bands on Nauvis, at the default settings](docs/preview/showcase/nauvis-wide.jpg)
 
 ## Settings
 
@@ -46,15 +46,17 @@ You set these per planet when you create the world.
 | Band appearance | Dark liquid | liquid, void |
 | Band colour | Deep violet | violet, cold, oily, ember, void black |
 
+The [colour chart](docs/preview/band-colours.png) shows the five band colours.
+
 The cell size sets how much room you get, and the largest blueprint that
 fits in every cell. At the default band width of 3:
 
 | size | difficulty | cell area | reusable blueprint | preview |
 | --- | --- | --- | --- | --- |
-| 15 | very hard | 63 t | 5×5 | [look](docs/preview/bands-15-2.png) |
-| 26 | hard | 294 t | 10×10 | [look](docs/preview/bands-26-2.png) |
+| 15 | very hard | 63 t | 5×5 | [look](docs/preview/bands-15-3.png) |
+| 26 | hard | 294 t | 10×10 | [look](docs/preview/bands-26-3.png) |
 | **41** | **normal** | **858 t** | **17×17** | [look](docs/preview/bands-41-3.png) |
-| 52 | easy | 1,473 t | 22×22 | [look](docs/preview/bands-52-2.png) |
+| 52 | easy | 1,473 t | 22×22 | [look](docs/preview/bands-52-3.png) |
 
 A later change to a setting applies only to new surfaces. An existing
 surface keeps the geometry that its terrain has, so no seam appears.

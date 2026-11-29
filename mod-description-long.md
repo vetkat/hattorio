@@ -4,7 +4,7 @@ A Factorio mod. It cuts every planet into cells of the hat tiling, the
 aperiodic monotile found in 2023. The tiling never repeats, so no two cells
 have the same shape, and your blueprint library stops fitting.
 
-![The hat tiling, as Hattorio generates it](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/portal/tiling.png)
+![Cells and bands on Nauvis, at the default settings](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/nauvis-wide.jpg)
 
 ## Why this mod exists
 
@@ -18,12 +18,14 @@ result down in every game after that. The block is correct. A solved
 problem stays solved, and each new game reaches the same rectangles a little
 faster.
 
-![Spaghetti is the true final form of Factorio](https://img1.joyreactor.com/pics/post/Factorio-games-Wojak-7532889.jpeg)
+![Spaghetti is the true final form of Factorio](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/third-party/wojak-factory-bellcurve.jpg)
 
 In 2023 four mathematicians answered a question that was fifty years old: can
 one shape tile the plane and never repeat? It can, and they called it the hat.
 A tileable blueprint cannot work on a floor plan that never repeats. Hattorio
 puts that floor plan on the map.
+
+![The hat tiling, as Hattorio generates it](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/portal/tiling.png)
 
 ## What the mod does
 
@@ -34,8 +36,6 @@ and pipes go under it, rails cross it, and power and bots ignore it.
 A band also runs under water. You cannot fill it with landfill, foundation
 or ice platform. On Aquilo and Fulgora it shows as a dark line over the
 ocean. On the other planets it looks the same as the water.
-
-![Cells and bands at the default settings](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/portal/bands-41-3.png)
 
 The mod adds no items, recipes or technologies, so your ratios do not
 change. It only limits where you can build.
@@ -84,15 +84,15 @@ belt era and gets weaker as you research.
 A script built these bases in the game, with Hattorio at its default
 settings.
 
-![A base on Nauvis](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/nauvis-5.jpg)
+![A closer view of the base on Nauvis](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/nauvis-5.jpg)
 
-![A base on Vulcanus](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/vulcanus-5.jpg)
+![A base on Vulcanus](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/vulcanus-wide.jpg)
 
-![A base on Fulgora](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/fulgora-5.jpg)
+![A base on Fulgora](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/fulgora-wide.jpg)
 
-![A base on Gleba](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/gleba-5.jpg)
+![A base on Gleba](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/gleba-wide.jpg)
 
-![A base on Aquilo](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/aquilo-5.jpg)
+![A base on Aquilo](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/showcase/aquilo-wide.jpg)
 
 ## Settings
 
@@ -121,10 +121,12 @@ if you want to set it yourself. `/hattorio-info` shows the geometry and the
 richness of the surface under you.
 
 **Appearance.** The bands are an animated dark liquid by default, or a flat
-void if you want them still. Both come in five near-black colours. The
-highlight at the edges makes the bands visible. About one cell in eight is
-reflected, and the mod gives these cells a stronger tint so that you can find
-them. A per-player option draws a line down the centre of each band.
+void if you want them still. Both come in five near-black colours, which the
+[colour chart](https://raw.githubusercontent.com/vetkat/hattorio/main/docs/preview/band-colours.png)
+shows. The highlight at the edges makes the bands visible. About one cell in
+eight is a mirror image, and the mod gives these cells a stronger tint so
+that you can find them. A per-player option draws a line down the centre of
+each band.
 
 ## Before you start
 
