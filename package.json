@@ -7,5 +7,10 @@
     "cspell": "10.7.0",
     "factorio-test-cli": "3.9.0",
     "markdownlint-cli2": "0.24.2"
+  },
+  "overrides": {
+    "factorio-test-cli": {
+      "minimatch": "^11.0.8"
+    }
   }
 }
