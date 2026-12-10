@@ -261,6 +261,17 @@ an npm tool has a new version. The workflows `check.yml` and `weekly.yml`
 download lychee, so Dependabot does not see it. Update its version in both
 files by hand.
 
+`package.json` has an npm override that gives factorio-test-cli minimatch
+`^11.0.8`. Version 3.9.0 of factorio-test-cli asks for minimatch `^10.1.1`.
+The fix for GHSA-c859-jr93-m5j4 exists only in minimatch 11.0.8 and later.
+Dependabot cannot make this security update, because `^10.1.1` does not
+allow minimatch 11. The override makes the update in its place.
+
+The file watcher of factorio-test-cli uses minimatch for one plain call.
+Version 11 of minimatch needs Node 20, or Node 22 and later, and CI uses
+Node 22. Remove the override when factorio-test-cli asks for minimatch
+11.0.8 or later.
+
 GitHub turns off the schedules of a public repository after 60 days with no
 commit, and it sends a warning email first. Hattorio can go quiet for longer
 than that. So each run of `watch.yml` also calls the GitHub API to enable
