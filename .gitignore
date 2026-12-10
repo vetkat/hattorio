@@ -6,3 +6,4 @@ luacov.*
 build/
 node_modules/
 changelog.txt
+.serena/
