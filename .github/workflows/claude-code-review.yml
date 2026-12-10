@@ -12,6 +12,10 @@ on:
 
 jobs:
   claude-review:
+    # A run that Dependabot starts gets no secrets, so the review cannot
+    # sign in. Skip the job for those PRs.
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+
     # Optional: Filter by PR author
     # if: |
     #   github.event.pull_request.user.login == 'external-contributor' ||
